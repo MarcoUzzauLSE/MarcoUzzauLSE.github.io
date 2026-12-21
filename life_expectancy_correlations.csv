@@ -1,0 +1,122 @@
+x,y,r
+Life expectancy,Life expectancy,1.0
+Life expectancy,GDP per person (log),0.87
+Life expectancy,Median age,0.84
+Life expectancy,Happiness score,0.75
+Life expectancy,Social support,0.67
+Life expectancy,Net migration,0.31
+Life expectancy,Population (log),-0.12
+Life expectancy,Perceived corruption,-0.44
+Life expectancy,Fertility rate,-0.81
+Life expectancy,Child mortality,-0.88
+Life expectancy,Infant mortality,-0.89
+GDP per person (log),Life expectancy,0.87
+GDP per person (log),GDP per person (log),1.0
+GDP per person (log),Median age,0.87
+GDP per person (log),Happiness score,0.79
+GDP per person (log),Social support,0.76
+GDP per person (log),Net migration,0.31
+GDP per person (log),Population (log),-0.17
+GDP per person (log),Perceived corruption,-0.41
+GDP per person (log),Fertility rate,-0.82
+GDP per person (log),Child mortality,-0.82
+GDP per person (log),Infant mortality,-0.83
+Median age,Life expectancy,0.84
+Median age,GDP per person (log),0.87
+Median age,Median age,1.0
+Median age,Happiness score,0.7
+Median age,Social support,0.72
+Median age,Net migration,0.24
+Median age,Population (log),-0.13
+Median age,Perceived corruption,-0.26
+Median age,Fertility rate,-0.88
+Median age,Child mortality,-0.81
+Median age,Infant mortality,-0.82
+Happiness score,Life expectancy,0.75
+Happiness score,GDP per person (log),0.79
+Happiness score,Median age,0.7
+Happiness score,Happiness score,1.0
+Happiness score,Social support,0.8
+Happiness score,Net migration,0.4
+Happiness score,Population (log),-0.17
+Happiness score,Perceived corruption,-0.49
+Happiness score,Fertility rate,-0.61
+Happiness score,Child mortality,-0.65
+Happiness score,Infant mortality,-0.68
+Social support,Life expectancy,0.67
+Social support,GDP per person (log),0.76
+Social support,Median age,0.72
+Social support,Happiness score,0.8
+Social support,Social support,1.0
+Social support,Net migration,0.32
+Social support,Population (log),-0.24
+Social support,Perceived corruption,-0.26
+Social support,Fertility rate,-0.69
+Social support,Child mortality,-0.71
+Social support,Infant mortality,-0.72
+Net migration,Life expectancy,0.31
+Net migration,GDP per person (log),0.31
+Net migration,Median age,0.24
+Net migration,Happiness score,0.4
+Net migration,Social support,0.32
+Net migration,Net migration,1.0
+Net migration,Population (log),0.02
+Net migration,Perceived corruption,-0.4
+Net migration,Fertility rate,-0.18
+Net migration,Child mortality,-0.15
+Net migration,Infant mortality,-0.17
+Population (log),Life expectancy,-0.12
+Population (log),GDP per person (log),-0.17
+Population (log),Median age,-0.13
+Population (log),Happiness score,-0.17
+Population (log),Social support,-0.24
+Population (log),Net migration,0.02
+Population (log),Population (log),1.0
+Population (log),Perceived corruption,0.04
+Population (log),Fertility rate,0.12
+Population (log),Child mortality,0.13
+Population (log),Infant mortality,0.14
+Perceived corruption,Life expectancy,-0.44
+Perceived corruption,GDP per person (log),-0.41
+Perceived corruption,Median age,-0.26
+Perceived corruption,Happiness score,-0.49
+Perceived corruption,Social support,-0.26
+Perceived corruption,Net migration,-0.4
+Perceived corruption,Population (log),0.04
+Perceived corruption,Perceived corruption,1.0
+Perceived corruption,Fertility rate,0.2
+Perceived corruption,Child mortality,0.22
+Perceived corruption,Infant mortality,0.23
+Fertility rate,Life expectancy,-0.81
+Fertility rate,GDP per person (log),-0.82
+Fertility rate,Median age,-0.88
+Fertility rate,Happiness score,-0.61
+Fertility rate,Social support,-0.69
+Fertility rate,Net migration,-0.18
+Fertility rate,Population (log),0.12
+Fertility rate,Perceived corruption,0.2
+Fertility rate,Fertility rate,1.0
+Fertility rate,Child mortality,0.88
+Fertility rate,Infant mortality,0.85
+Child mortality,Life expectancy,-0.88
+Child mortality,GDP per person (log),-0.82
+Child mortality,Median age,-0.81
+Child mortality,Happiness score,-0.65
+Child mortality,Social support,-0.71
+Child mortality,Net migration,-0.15
+Child mortality,Population (log),0.13
+Child mortality,Perceived corruption,0.22
+Child mortality,Fertility rate,0.88
+Child mortality,Child mortality,1.0
+Child mortality,Infant mortality,0.99
+Infant mortality,Life expectancy,-0.89
+Infant mortality,GDP per person (log),-0.83
+Infant mortality,Median age,-0.82
+Infant mortality,Happiness score,-0.68
+Infant mortality,Social support,-0.72
+Infant mortality,Net migration,-0.17
+Infant mortality,Population (log),0.14
+Infant mortality,Perceived corruption,0.23
+Infant mortality,Fertility rate,0.85
+Infant mortality,Child mortality,0.99
+Infant mortality,Infant mortality,1.0
