@@ -1,0 +1,5 @@
+model,accuracy,spread
+Simplest guess,0.624,0.016
+Income only,0.855,0.054
+Income + social support + corruption,0.855,0.048
+Social support + corruption (no income),0.763,0.062
