@@ -1,0 +1,191 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "A choropleth of Greater Manchester's ten councils. The CSV has a row for every council and year, so we start with the CSV, keep one year and these ten councils, then look up each council's shape (stored as 'geo'). A second layer writes each council's name at the middle of its shape.",
+  "title": {
+    "text": "Greater Manchester: emissions per head",
+    "anchor": "start",
+    "subtitle": "Tonnes of greenhouse gases (CO2e) per resident, 2024, by council. Source: DESNZ",
+    "subtitleColor": "grey",
+    "subtitleFontSize": 10
+  },
+  "width": 430,
+  "height": 400,
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/LAD.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#e3e3e3",
+        "stroke": "white",
+        "strokeWidth": 0.8
+      }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/emissions_per_head_LAD_ENG.csv"
+      },
+      "transform": [
+        {
+          "filter": "datum.date == 2024"
+        },
+        {
+          "filter": {
+            "field": "geo_id",
+            "oneOf": [
+              "E08000001",
+              "E08000002",
+              "E08000003",
+              "E08000004",
+              "E08000005",
+              "E08000006",
+              "E08000007",
+              "E08000008",
+              "E08000009",
+              "E08000010"
+            ]
+          }
+        },
+        {
+          "lookup": "geo_id",
+          "from": {
+            "data": {
+              "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/LAD.json",
+              "format": {
+                "type": "topojson",
+                "feature": "geog"
+              }
+            },
+            "key": "properties.id"
+          },
+          "as": "geo"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "strokeWidth": 0.8
+      },
+      "encoding": {
+        "shape": {
+          "field": "geo",
+          "type": "geojson"
+        },
+        "color": {
+          "field": "value",
+          "type": "quantitative",
+          "title": "Tonnes per head",
+          "scale": {
+            "scheme": "oranges"
+          },
+          "legend": {
+            "format": ".1f"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "geo.properties.name",
+            "title": "Council"
+          },
+          {
+            "field": "value",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "Tonnes of CO2e per head"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/emissions_per_head_LAD_ENG.csv"
+      },
+      "transform": [
+        {
+          "filter": "datum.date == 2024"
+        },
+        {
+          "filter": {
+            "field": "geo_id",
+            "oneOf": [
+              "E08000001",
+              "E08000002",
+              "E08000003",
+              "E08000004",
+              "E08000005",
+              "E08000006",
+              "E08000007",
+              "E08000008",
+              "E08000009",
+              "E08000010"
+            ]
+          }
+        },
+        {
+          "lookup": "geo_id",
+          "from": {
+            "data": {
+              "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/LAD.json",
+              "format": {
+                "type": "topojson",
+                "feature": "geog"
+              }
+            },
+            "key": "properties.id"
+          },
+          "as": "geo"
+        },
+        {
+          "calculate": "geoCentroid(null, datum.geo)",
+          "as": "centre"
+        },
+        {
+          "calculate": "datum.centre[0]",
+          "as": "lon"
+        },
+        {
+          "calculate": "datum.centre[1]",
+          "as": "lat"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 9,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "geo.properties.name"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.value > 5",
+            "value": "white"
+          },
+          "value": "#222222"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

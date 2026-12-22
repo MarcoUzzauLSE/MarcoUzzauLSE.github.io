@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northern Ireland dashboard | Marco Uzzau</title>
+
+  <!-- Load Vega-Lite (all three must be the same major version) -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="name" href="index.html">Marco Uzzau</a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="cv.pdf">CV</a>
+        <a href="https://www.github.com/MarcoUzzauLSE">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="intro">
+    <h1>Northern Ireland in six series</h1>
+    <p class="byline">People, work and welfare in a devolved nation</p>
+    <p class="welcome">
+      This dashboard looks at Northern Ireland through six official data series: how many people live there,
+      how many babies are born, how many people move in or out, how many deaths are registered each week,
+      how many people claim unemployment-related benefits, and how many employee jobs there are.
+    </p>
+  </div>
+
+  <main>
+    <section id="dashboard">
+      <div class="chart-description">
+        <h2>Six series from the NISRA Data Portal</h2>
+        <p>
+          Northern Ireland has had its own devolved government since 1998, and its own statistics agency,
+          NISRA. Each chart below shows one official series for Northern Ireland as a whole, drawn from the
+          agency's open data portal.
+        </p>
+      </div>
+
+      <!-- Six places for the charts. -->
+      <div class="dash-grid" id="dashboard-grid">
+        <figure id="c1"></figure>
+        <figure id="c2"></figure>
+        <figure id="c3"></figure>
+        <figure id="c4"></figure>
+        <figure id="c5"></figure>
+        <figure id="c6"></figure>
+      </div>
+
+      <p class="chart-comment">
+        1) The population has still grown, from about 1.52 million in 1978 to about 1.93 million in 2025.
+      </p>
+      <p class="chart-comment"> 
+        2) Births in Northern Ireland have fallen a lot, from 34,345 in 1964 to 19,416 in 2024, which is the lowest number since the series starts in 1887.
+      </p>
+      <p class="chart-comment"> 
+        3) Migration is probably part of the reason: more people moved in than out in most years, although net migration was negative in 2011 to 2013, in 2020 and 2021, and in 2025.
+      </p>
+      <p class="chart-comment">
+        4) Deaths registered each week follow the seasons: the highest weeks are in January (544 in the week to 10 January 2025) and the average is about 380 a week in winter against about 310 in summer. The very low weeks, such as 193 in the week to 27 December 2024, are probably because fewer deaths are registered over holidays, not because fewer people died.       
+      </p>
+      <p class="chart-comment">
+        5) The claimant count was lowest in late 2007 and highest in early 2013, and it jumped again in 2020.
+      </p>
+      <p class="chart-comment">
+        6) The number of employee jobs has grown from about 544,000 in 1993 to about 850,000, with a dip after 2007.
+      </p>
+
+      <div class="api-notes">
+        <h3>About the data</h3>
+        <ul>
+          <li><strong>Source:</strong> NISRA Data Portal (<a href="https://data.nisra.gov.uk">data.nisra.gov.uk</a>), accessed through its free API. Open Government Licence.</li>
+          <li><strong>Series:</strong> mid-year population estimates (yearly), births registered (yearly),
+            net migration (yearly), weekly deaths registered (weekly, provisional), claimant count (monthly),
+            and quarterly employee jobs. Each one is for Northern Ireland as a whole.</li>
+          <li><strong>Method:</strong> a Python loop downloaded each series as JSON and cleaned it into a tidy list. The files are stored on GitHub (as "raw" files) and loaded by the charts.
+            <a href="https://colab.research.google.com/drive/1jhqrSTW_BK9LZi0Rc-ETMG5QStFEFHoV?usp=sharing">Open the Google Colab notebook</a>.</li>
+          <li><strong>Caution:</strong> series differ in how often they are published and how far back they go, so the horizontal axes do not match. Yearly figures are drawn at 1 January of the year (population is a mid-year estimate). Weekly deaths are registrations, not deaths on that day, so weeks with public holidays are low.</li>
+        </ul>
+      </div>
+
+      <p class="source">Source: NISRA. Data downloaded on 18 December 2026.</p>
+    </section>
+  </main>
+
+  <footer>
+    Marco Uzzau | PP434 Portfolio
+  </footer>
+
+  <script>
+    // 1. A TEMPLATE CHART: everything is the same for every chart, except the data link and the title.
+    let templateSpec = {
+      "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+      "title": {"text": "", "subtitle": "", "anchor": "start", "fontSize": 14, "subtitleColor": "#555555"},
+      "view": {"stroke": "transparent"},
+      "data": {"url": ""},                                  // filled in by the loop
+      "width": "container",
+      "height": 180,
+      "autosize": {"type": "fit", "contains": "padding"},
+      "mark": {"type": "line", "strokeWidth": 2},
+      "encoding": {
+        "x": {"field": "date", "type": "temporal", "title": null, "axis": {"grid": false, "tickCount": 4}},
+        "y": {"field": "value", "type": "quantitative", "title": null,
+              "scale": {"zero": false},                      // let each line fill its chart (the series are on very different scales)
+              "axis": {"format": "~s", "gridDash": [3, 3], "gridColor": "#dddddd"}},
+        "color": {
+          "field": "series", "type": "nominal", "title": null,
+          "scale": {"range": ["#1F4E9E", "#E0A100", "#2A9D8F", "#9AA5B1"]},
+          "legend": {"orient": "bottom", "labelFontSize": 11}
+        },
+        "tooltip": [
+          {"field": "series", "type": "nominal", "title": "Series"},
+          {"field": "date", "type": "temporal", "title": "Date", "format": "%d %b %Y"},
+          {"field": "value", "type": "quantitative", "title": "Value", "format": ",.0f"}
+        ]
+      }
+    };
+
+    // 2. THE LIST TO LOOP OVER: one entry per chart (the file saved by the notebook, a title, a subtitle,
+    //    and whether the file holds more than one line).
+    let charts = [
+      {file: "data_NI_tidy-MYE01T08.json", title: "Population",             subtitle: "Mid-year estimate, people",           multi: false},
+      {file: "data_NI_tidy-BRTHSSX.json",  title: "Births registered",      subtitle: "Number per year",                     multi: false},
+      {file: "data_NI_tidy-MIG01T01.json", title: "Net migration",          subtitle: "People per year (negative = more leave)", multi: false, zeroLine: true},
+      {file: "data_NI_tidy-WDTHS.json",    title: "Deaths registered",      subtitle: "Number per week (provisional)",       multi: false},
+      {file: "data_NI_tidy-CCMLGD.json",   title: "Claimant count",         subtitle: "People claiming benefits, per month", multi: false},
+      {file: "data_NI_tidy-QEJOBS02.json", title: "Employee jobs",          subtitle: "Number per quarter",                  multi: false}
+    ];
+
+    // 3. WHERE THE DATA FILES ARE: the raw link to the "data" folder in your GitHub repository (ending in /).
+    //    To test on your own computer first, use "data/" instead.
+    let baseUrl = "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/main/";
+
+    // 4. THE LOOP: runs once for each chart (i = 0, 1, 2, ... up to the length of the list)
+    for (let i = 0; i < charts.length; i++) {
+
+      // Make a fresh copy of the template, so each chart has its own settings
+      let spec = structuredClone(templateSpec);
+
+      // Fill in the data link and the titles
+      spec.data.url = baseUrl + charts[i].file;
+      spec.title.text = charts[i].title;
+      spec.title.subtitle = charts[i].subtitle;
+
+      // A conditional: a legend is only needed when the file holds several lines
+      if (!charts[i].multi) {
+        spec.encoding.color.legend = null;
+      }
+
+      // Another conditional: for net migration (which can be negative) draw a dashed line at zero
+      if (charts[i].zeroLine) {
+        spec.layer = [
+          {mark: spec.mark, encoding: spec.encoding},
+          {mark: {type: "rule", color: "#888888", strokeDash: [4, 4]}, encoding: {y: {datum: 0}}}
+        ];
+        delete spec.mark;
+        delete spec.encoding;
+      }
+
+      console.log(spec.data.url);   // print the link (open the browser console to check it)
+
+      // Put the chart into figure c1, c2, ... (i starts at 0, so we add 1)
+      vegaEmbed(`#c${i + 1}`, spec, {actions: false});
+    }
+
+  </script>
+
+</body>
+
+</html>

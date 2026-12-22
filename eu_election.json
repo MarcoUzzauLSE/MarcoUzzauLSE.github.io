@@ -1,0 +1,221 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Variation in seats at the EU Parliament between 2019 and 2024",
+    "subtitle": [
+      "Seats in the European Parliament by political group, 2019 (after Brexit) and 2024.",
+      "PfE 2019 = its predecessor, Identity and Democracy. ESN is new in 2024."
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleColor": "#555555",
+    "subtitleFontSize": 12
+  },
+  "width": 520,
+  "height": {
+    "step": 35
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/eu_parliament_seats_tidy.csv"
+  },
+  "transform": [
+    {
+      "pivot": "year",
+      "value": "seats",
+      "groupby": [
+        "group",
+        "group_full",
+        "order"
+      ]
+    },
+    {
+      "calculate": "datum['2024'] - datum['2019']",
+      "as": "change"
+    },
+    {
+      "calculate": "max(datum['2019'], datum['2024'])",
+      "as": "xmax"
+    },
+    {
+      "calculate": "datum.change > 0 ? '+' + datum.change : '' + datum.change",
+      "as": "change_label"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "group",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "field": "order",
+        "op": "min"
+      },
+      "axis": {
+        "ticks": false,
+        "domain": false,
+        "labelFontSize": 12,
+        "labelPadding": 10
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 4,
+        "color": "#d9dfea"
+      },
+      "encoding": {
+        "x": {
+          "field": "2019",
+          "type": "quantitative",
+          "title": "Seats",
+          "scale": {
+            "domain": [
+              0,
+              215
+            ]
+          },
+          "axis": {
+            "grid": true,
+            "gridDash": [
+              3,
+              3
+            ],
+            "gridColor": "#dddddd",
+            "values": [
+              0,
+              50,
+              100,
+              150,
+              200
+            ]
+          }
+        },
+        "x2": {
+          "field": "2024"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "size": 150,
+        "opacity": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "2019",
+          "type": "quantitative"
+        },
+        "color": {
+          "datum": "2019",
+          "type": "nominal",
+          "title": "Election year",
+          "scale": {
+            "domain": [
+              "2019",
+              "2024"
+            ],
+            "range": [
+              "#9AA5B1",
+              "#1F4E9E"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "symbolType": "circle",
+            "labelFontSize": 12,
+            "titleFontSize": 12
+          }
+        },
+        "tooltip": [
+          {
+            "field": "group_full",
+            "type": "nominal",
+            "title": "Group"
+          },
+          {
+            "field": "2019",
+            "type": "quantitative",
+            "title": "Seats 2019"
+          },
+          {
+            "field": "2024",
+            "type": "quantitative",
+            "title": "Seats 2024"
+          },
+          {
+            "field": "change",
+            "type": "quantitative",
+            "title": "Change"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "size": 150,
+        "opacity": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "2024",
+          "type": "quantitative"
+        },
+        "color": {
+          "datum": "2024",
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "group_full",
+            "type": "nominal",
+            "title": "Group"
+          },
+          {
+            "field": "2019",
+            "type": "quantitative",
+            "title": "Seats 2019"
+          },
+          {
+            "field": "2024",
+            "type": "quantitative",
+            "title": "Seats 2024"
+          },
+          {
+            "field": "change",
+            "type": "quantitative",
+            "title": "Change"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 12,
+        "fontSize": 12,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "field": "xmax",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "change_label",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Arial"
+  }
+}

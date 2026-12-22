@@ -43,6 +43,11 @@
       <a href="#cc3">CC3 Policy Debate</a>
       <a href="#cc4">CC4 Replication</a>
       <a href="#cc5">CC5 Accessing Data</a>
+      <a href="#cc6">CC6 Loops</a>
+      <a href="#cc7">CC7 Maps</a>
+      <a href="#cc8">CC8 Big Data</a>
+      <a href="#cc9">CC9 Interactivity</a>
+      <a href="#cc10">CC10 Analysis</a>
     </nav>
   </div>
 
@@ -51,7 +56,7 @@
     <!-- CC1 -->
     <section id="cc1">
       <div class="chart-description">
-        <h2><span class="code">CC1</span>Hosting. Display charts in your own site.</h2>
+        <h2><span class="code">CC1</span>Hosting. Display charts in your own site</h2>
         <p>
           I've organised the page into sections, with each section containing a chart, title and a description. Here, you can find the charts and some context.
           As a first example, you will see some basic charts from Richard Davies' library with a focus on UK unemployment rate.
@@ -98,7 +103,7 @@
     <!-- CC4 -->
     <section id="cc4">
       <div class="chart-description">
-        <h2><span class="code">CC4</span>Replication. Re-create, then improve, someone else's chart.</h2>
+        <h2><span class="code">CC4</span>Replication. Re-create, then improve, someone else's chart</h2>
         <p>
           Eurostat's chart of annual inflation rates in May 2019. First the original, then my replication in Vega-Lite, then my improved version.
         </p>
@@ -127,43 +132,219 @@
 
     <!-- CC5 -->
     <section id="cc5">
-    <div class="chart-description">
-        <h2><span class="code">CC5</span>Accessing data. Use a live API.</h2>
+      <div class="chart-description">
+        <h2><span class="code">CC5</span>Accessing data. APIs and scraping</h2>
         <p>
-        This chart loads fresh data from the World Bank API each time the page is opened.
+          Two ways to get data into a chart: a live link to an API, and a scraper that collects a table from a web page.
         </p>
-    </div>
+      </div>
 
-    <div class="chart-stack">
+      <div class="chart-description part">
+        <h3>1. API task</h3>
+        <p>
+          This chart loads fresh data from the World Bank API each time the page is opened.
+        </p>
+      </div>
+
+      <div class="chart-stack">
         <figure id="Location9"></figure>
-    </div>
+      </div>
 
-    <div class="api-notes">
+      <div class="api-notes">
         <h3>How the API works</h3>
 
         <h4>a. Base URL</h4>
         <p><code>https://api.worldbank.org/v2/</code> is the World Bank Indicators API (version 2). It is free and needs no API key.</p>
 
-     <h4>b. Elements needed to call the data</h4>
-     <ul>
-        <li><strong>Countries:</strong> <code>country/ita;fra;esp;deu</code>. Country codes go after <code>country/</code>, separated by semicolons.</li>
-        <li><strong>Indicator:</strong> <code>indicator/SP.DYN.CBRT.IN</code> is the crude birth rate per 1,000 people.</li>
-        <li><strong>Format:</strong> <code>format=json</code>. Without it, the API returns XML.</li>
-        <li><strong>Page size:</strong> <code>per_page=1000</code>. The default page is much smaller, so this keeps all 264 records in one call.</li>
+        <h4>b. Elements needed to call the data</h4>
+        <ul>
+          <li><strong>Countries:</strong> <code>country/ita;fra;esp;deu</code>. Country codes go after <code>country/</code>, separated by semicolons.</li>
+          <li><strong>Indicator:</strong> <code>indicator/SP.DYN.CBRT.IN</code> is the crude birth rate per 1,000 people.</li>
+          <li><strong>Format:</strong> <code>format=json</code>. Without it, the API returns XML.</li>
+          <li><strong>Page size:</strong> <code>per_page=1000</code>. The default page is much smaller, so this keeps all 264 records in one call.</li>
         </ul>
 
-     <h4>c. Data returned</h4>
+        <h4>c. Data returned</h4>
         <p>
-        JSON: an array whose first item is metadata (pages, total, last updated) and whose second item is the list of records.
-        Each record is one country-year, so the data are close to tidy. Country and indicator are nested objects,
-        <code>date</code> is text, and the latest year (2025) is <code>null</code>. The chart reads the second item with <code>"property": "[1]"</code>.
+          JSON: an array whose first item is metadata (pages, total, last updated) and whose second item is the list of records.
+          Each record is one country-year, so the data are close to tidy. Country and indicator are nested objects,
+          <code>date</code> is text, and the latest year (2025) is <code>null</code>. The chart reads the second item with <code>"property": "[1]"</code>.
         </p>
 
         <h4>Full URL used in the chart</h4>
         <code class="api-url">https://api.worldbank.org/v2/country/ita;fra;esp;deu/indicator/SP.DYN.CBRT.IN?format=json&amp;per_page=1000</code>
-    </div>
+      </div>
 
-    <p class="source">Source: World Bank, World Development Indicators (SP.DYN.CBRT.IN).</p>
+      <p class="source">Source: World Bank, World Development Indicators (SP.DYN.CBRT.IN).</p>
+
+      <div class="chart-description part">
+        <h3>2. Scraping task</h3>
+        <p>
+          I scraped the 2024 European Parliament election results from Wikipedia in a Google Colab notebook,
+          cleaned them and exported them in tidy format.
+        </p>
+      </div>
+
+      <div class="chart-stack">
+        <figure id="Location10"></figure>
+      </div>
+
+      <p class="chart-comment">
+        Scraped Wikipedia's EU election table with pandas, derived 2019 seats, fixed one inconsistent Non-Inscrits change, reshaped to tidy format. Challenge: errors in the source.
+        <a href="https://colab.research.google.com/drive/12xVHg6sPt2XzinH2e6gpeAtfGa5GOFkY?usp=sharing">Here</a> you can find the notebook to retrive the data.
+      </p>
+
+      <p class="source">
+        Source: <a href="https://en.wikipedia.org/wiki/2024_European_Parliament_election">Wikipedia, 2024 European Parliament election</a>.
+      </p>
+    </section>
+
+    <!-- CC6 -->
+    <section id="cc6">
+      <div class="chart-description">
+        <h2><span class="code">CC6</span>Loops. Build a UK devolution dashboard</h2>
+        <p>
+          I used a Python loop to download six data series on Northern Ireland, and a JavaScript loop to draw
+          the six charts. <a href="DevolutionDashboard.html">Open the dashboard</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- CC7 -->
+    <section id="cc7">
+      <div class="chart-description">
+        <h2><span class="code">CC7</span>Maps. Base maps and choropleths</h2>
+        <p>
+          Here we have two maps on energy and emissions in devolved parts of the UK: a coordinates map of renewable energy sites
+          in Scotland, Wales, England and Northern Ireland, and a choropleth of emissions per head in Greater Manchester,
+          one of England's strategic authorities (MSAs).
+        </p>
+      </div>
+
+      <div class="chart-description part">
+        <h3>1. Coordinates map: renewable energy sites</h3>
+      </div>
+      <div class="chart-stack">
+        <figure id="Location11"></figure>
+      </div>
+      <p class="chart-comment">
+        Scotland has by far the most sites (506) and capacity (about 11 GW), with over 85% of it from wind.
+        Wales has 228 sites (about 3.1 GW) and the most solar sites (122). England has most of the UK's renewable sites (68%) 
+        and capacity (57%), mostly solar and offshore wind. In Northern Ireland, wind makes up about
+        83% of capacity. The dataset is dated from before 2020, so recent offshore wind farms are missing and capacity is understated.
+      </p>
+      <p class="source">
+        Source: course power plants dataset (wind, solar, hydro and biomass; pumped storage left out). Offshore wind farms
+        are given to the nearest nation.
+        <a href="https://colab.research.google.com/drive/1w-yD8UB1flQtxPFBfQx39WetVZ7RRNUn">Here</a> you can find the notebook to retrive the data.
+      </p>
+
+      <div class="chart-description part">
+        <h3>2. Choropleth: emissions per head in Greater Manchester</h3>
+      </div>
+      <div class="chart-stack">
+        <figure id="Location12"></figure>
+      </div>
+      <p class="chart-comment">
+        In 2024, emissions per head ranged from 2.9 tonnes of CO2e in Oldham to 5.8 in Trafford (almost twice as much).
+        Trafford and Salford are the highest.
+        Eight of the ten councils are below the median English council (4.3 tonnes). The map shows where emissions
+        per resident are highest (but not why).
+      </p>
+      <p class="source">
+        Source: DESNZ local authority greenhouse gas emissions (via the course data). Greater Manchester (MSA001) is one of England's strategic authorities.
+      </p>
+    </section>
+
+    <!-- CC8 -->
+    <section id="cc8">
+      <div class="chart-description">
+        <h2><span class="code">CC8</span>Big Data. Extracting a story from millions of prices</h2>
+        <p>
+          The dataset holds millions of menu prices, read from photos by AI: too many to chart directly. I selected pint and Guinness prices.
+          I then created and used a dataset to show pint price ranges by pub chain, and another one that compares 2025 Guinness prices by region.
+        </p>
+      </div>
+
+      <div class="chart-stack">
+        <figure id="Location13"></figure>
+        <figure id="Location14"></figure>
+      </div>
+
+      <p class="chart-comment">
+        The first chart shows the spread of pint prices by pub chain in 2025–26: Wetherspoon's median is £3.75, independents' £5.50,
+        and the other chains' about £7. The second chart compares each region's 2025 Guinness price with the UK median of £5.50:
+        London is the most expensive at £6.00, and East Midlands the cheapest at £4.50.
+      </p>
+
+      <p class="source">
+        Source: LSE Growth Lab, AutoCPI (menu photos).
+      </p>
+    </section>
+
+    <!-- CC9 -->
+    <section id="cc9">
+      <div class="chart-description">
+        <h2><span class="code">CC9</span>Two interactive charts</h2>
+        <p>
+          Two interactive charts using World Bank and UN data on GDP per person and life expectancy.
+        </p>
+      </div>
+
+      <div class="chart-stack">
+        <figure id="Location15"></figure>
+        <figure id="Location16"></figure>
+      </div>
+      <p class="chart-comment">
+        The first chart shows that life expectancy mainly rises with income: the median is 62.0 years in countries below $5,000 per person and
+        82.3 years above $50,000. At the same time, the second chart reinforce the theory adding a geographical dimension.
+        The longest-lived countries, such as Hong Kong and Japan, reach 85 years and they are mainly in the global north.
+        On the other hand, the ten shortest-lived are all in Africa, at 52.5 to 58.6 years.
+      </p>
+
+      <p class="source">Source: World Bank and UN, via the course data. Four countries without a GDP figure are left out of the first chart.</p>
+    </section>
+
+    <!-- CC10 -->
+    <section id="cc10">
+      <div class="chart-description">
+        <h2><span class="code">CC10</span>Advanced Analysis and Machine Learning (ML)</h2>
+      </div>
+
+      <div class="chart-description part">
+        <h3>1. Advanced chart: a heatmap of correlations</h3>
+        <p>
+          A heatmap shows the correlation between two country indicators: from -1 (they move in opposite directions)
+          to +1 (they move perfectly together), for 141 countries. I use it to see what moves with life expectancy
+          before building my model at point 2.
+        </p>
+      </div>
+      <div class="chart-stack">
+        <figure id="Location17"></figure>
+      </div>
+      <p class="chart-comment">
+        Life expectancy is most closely related to economic factors (GDP per person, at 0.87) and demographic factors (infant mortality, at -0.89; and median age, at 0.84).
+        At the same time, population size is barely related to it (at -0.12).
+      </p>
+
+      <div class="chart-description part">
+        <h3>2. Machine Learning: can income predict long lives?</h3>
+        <p>
+          <strong>Hypothesis:</strong> Adding social support and perceived corruption to income improves predictions of
+          whether a country's life expectancy is 75 years or more.
+        </p>
+      </div>
+      <div class="chart-stack">
+        <figure id="Location18"></figure>
+      </div>
+      <p class="chart-comment">
+        Income alone classifies 85.5% of countries correctly (against 62% from guessing). Social support and corruption
+        do not improve accuracy, so the hypothesis is not supported.
+      </p>
+
+      <p class="source">Source: World Bank and UN, via the course data.
+        <a href="https://colab.research.google.com/drive/1OX4SBzJ7B8uEpAAdeH5igTPSXMGBdSu0?usp=sharing">Here</a> you can find the notebook to retrive the data.
+      </p>
     </section>
 
     </main>
@@ -184,6 +365,15 @@
     vegaEmbed('#Location7', "annual_infl_rate_ugly.json", opts);
     vegaEmbed('#Location8', "annual_infl_rate_right.json", opts);
     vegaEmbed('#Location9', "birth_rate_europe.json", opts);
+    vegaEmbed('#Location10', "eu_election.json", opts);
+    vegaEmbed('#Location11', "renewables_map.json", opts);
+    vegaEmbed('#Location12', "gm_emissions_map.json", opts);
+    vegaEmbed('#Location13', "pint_by_chain.json", opts);
+    vegaEmbed('#Location14', "guinness_region_gap.json", opts);
+    vegaEmbed('#Location15', "life_expectancy_x_gdp.json", opts);
+    vegaEmbed('#Location16', "life_expectancy_countries.json", opts);
+    vegaEmbed('#Location17', "life_expectancy_heatmap.json", opts);
+    vegaEmbed('#Location18', "ml_accuracy.json", opts);
   </script>
 
 </body>

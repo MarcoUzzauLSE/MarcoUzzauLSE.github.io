@@ -1,0 +1,125 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "A coordinates map: a grey base map of the UK nations, with one circle per renewable energy site in Scotland, Wales and Northern Ireland. Circle size shows capacity (MW), colour shows the technology.",
+  "title": {
+    "text": "Renewable energy sites in Scotland, Wales and Northern Ireland",
+    "anchor": "start",
+    "subtitle": "Wind, solar, hydro and biomass. Circle size: capacity (MW). Source: course power plants dataset",
+    "subtitleColor": "grey",
+    "subtitleFontSize": 10
+  },
+  "width": 430,
+  "height": 550,
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/CTRY_UK.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "strokeWidth": 0.8
+      },
+      "encoding": {
+        "color": {
+          "value": "#dedede"
+        },
+        "tooltip": [
+          {
+            "field": "properties.name",
+            "title": "Nation"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/renewables_devolved_nations.csv"
+      },
+      "mark": {
+        "type": "circle",
+        "opacity": 0.65,
+        "stroke": "white",
+        "strokeWidth": 0.5
+      },
+      "encoding": {
+        "longitude": {
+          "field": "longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "latitude",
+          "type": "quantitative"
+        },
+        "order": {
+          "field": "capacity_mw",
+          "type": "quantitative",
+          "sort": "descending"
+        },
+        "color": {
+          "field": "fuel_category",
+          "type": "nominal",
+          "title": "Technology",
+          "scale": {
+            "domain": [
+              "Wind",
+              "Solar",
+              "Hydro",
+              "Biomass"
+            ],
+            "range": [
+              "#1F4E9E",
+              "#E0A100",
+              "#2A9D8F",
+              "#8E5A9B"
+            ]
+          }
+        },
+        "size": {
+          "field": "capacity_mw",
+          "type": "quantitative",
+          "title": "Capacity (MW)",
+          "scale": {
+            "type": "sqrt",
+            "range": [
+              3,
+              230
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Site"
+          },
+          {
+            "field": "nation",
+            "title": "Nation"
+          },
+          {
+            "field": "fuel_category",
+            "title": "Technology"
+          },
+          {
+            "field": "capacity_mw",
+            "type": "quantitative",
+            "format": ",.1f",
+            "title": "Capacity (MW)"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}
