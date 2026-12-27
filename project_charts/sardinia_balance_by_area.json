@@ -1,0 +1,263 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": {
+      "expr": "'Sardinia in ' + year_pick + ': does each area produce what it uses?'"
+    },
+    "subtitle": [
+      "Net electricity production against consumption (by province). Use the slider for the year and the menu for the type of production counted.",
+      "Source: Terna, Download Center (production and consumption statistics)."
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 10,
+    "subtitleColor": "#555555",
+    "offset": 12
+  },
+  "width": 400,
+  "height": 500,
+  "projection": {
+    "type": "mercator"
+  },
+  "params": [
+    {
+      "name": "year_pick",
+      "value": 2010,
+      "bind": {
+        "input": "range",
+        "min": 2000,
+        "max": 2025,
+        "step": 1,
+        "name": "Year: "
+      }
+    },
+    {
+      "name": "metric_pick",
+      "value": "balance_all_pct",
+      "bind": {
+        "input": "select",
+        "options": [
+          "balance_all_pct",
+          "balance_ren_pct"
+        ],
+        "labels": [
+          "All sources",
+          "Renewable only"
+        ],
+        "name": "Production source: "
+      }
+    }
+  ],
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/project_data/sardinia_areas.geojson",
+        "format": {
+          "property": "features"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#e3e3e3",
+        "stroke": "white",
+        "strokeWidth": 0.8
+      }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/project_data/sardinia_balance_by_area.csv",
+        "format": {
+          "parse": {
+            "year": "number",
+            "production_all_gwh": "number",
+            "production_ren_gwh": "number",
+            "consumption_gwh": "number",
+            "balance_all_pct": "number",
+            "balance_ren_pct": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.year == year_pick"
+        },
+        {
+          "lookup": "area",
+          "from": {
+            "data": {
+              "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/project_data/sardinia_areas.geojson",
+              "format": {
+                "property": "features"
+              }
+            },
+            "key": "properties.area"
+          },
+          "as": "geo"
+        },
+        {
+          "calculate": "datum[metric_pick]",
+          "as": "value"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "strokeWidth": 1.2
+      },
+      "encoding": {
+        "shape": {
+          "field": "geo",
+          "type": "geojson"
+        },
+        "color": {
+          "field": "value",
+          "type": "quantitative",
+          "title": "Surplus or deficit (%)",
+          "scale": {
+            "type": "threshold",
+            "domain": [
+              -75,
+              -50,
+              -25,
+              0,
+              25,
+              50,
+              100
+            ],
+            "range": [
+              "#7F3B08",
+              "#B35806",
+              "#E08214",
+              "#FDB863",
+              "#C6DBEF",
+              "#6BAED6",
+              "#2171B5",
+              "#08306B"
+            ]
+          },
+          "legend": {
+            "symbolType": "square",
+            "titleFontSize": 11,
+            "labelFontSize": 11,
+            "labelExpr": "!isFinite(datum.value) ? '' : (datum.value == 0 ? '0' : (datum.value > 0 ? '+' + datum.value : '' + datum.value))"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "area",
+            "type": "nominal",
+            "title": "Area"
+          },
+          {
+            "field": "consumption_gwh",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "Consumption (GWh)"
+          },
+          {
+            "field": "production_all_gwh",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "Production, all sources (GWh)"
+          },
+          {
+            "field": "production_ren_gwh",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "Production, wind, solar and hydro (GWh)"
+          },
+          {
+            "field": "value",
+            "type": "quantitative",
+            "format": "+.1f",
+            "title": "Surplus or deficit (%)"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/project_data/sardinia_balance_by_area.csv",
+        "format": {
+          "parse": {
+            "year": "number",
+            "production_all_gwh": "number",
+            "production_ren_gwh": "number",
+            "consumption_gwh": "number",
+            "balance_all_pct": "number",
+            "balance_ren_pct": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.year == year_pick"
+        },
+        {
+          "lookup": "area",
+          "from": {
+            "data": {
+              "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/project_data/sardinia_areas.geojson",
+              "format": {
+                "property": "features"
+              }
+            },
+            "key": "properties.area"
+          },
+          "as": "geo"
+        },
+        {
+          "calculate": "datum[metric_pick]",
+          "as": "value"
+        },
+        {
+          "calculate": "geoCentroid(null, datum.geo)",
+          "as": "centre"
+        },
+        {
+          "calculate": "datum.centre[0]",
+          "as": "lon"
+        },
+        {
+          "calculate": "datum.centre[1]",
+          "as": "lat"
+        },
+        {
+          "calculate": "[datum.area, format(datum.value, '+.0f') + '%']",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "lineHeight": 13
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.value < -50 || datum.value >= 50",
+            "value": "white"
+          },
+          "value": "#111111"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}
