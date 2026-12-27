@@ -1,0 +1,143 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "What correlates with life expectancy? Income, age and child health",
+    "subtitle": [
+      "Correlation between country indicators in 141 countries. in blue they move together. In orange they move in opposite directions.",
+      "Source: World Bank, UN"
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 10,
+    "subtitleColor": "#555555",
+    "offset": 12
+  },
+  "width": 500,
+  "height": 450,
+  "data": {
+    "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/life_expectancy_correlations.csv"
+  },
+  "encoding": {
+    "x": {
+      "field": "x",
+      "type": "nominal",
+      "title": null,
+      "sort": [
+        "Life expectancy",
+        "GDP per person (log)",
+        "Median age",
+        "Happiness score",
+        "Social support",
+        "Net migration",
+        "Population (log)",
+        "Perceived corruption",
+        "Fertility rate",
+        "Child mortality",
+        "Infant mortality"
+      ],
+      "axis": {
+        "orient": "top",
+        "labelAngle": -40,
+        "labelFontSize": 11,
+        "domain": false,
+        "ticks": false,
+        "labelLimit": 160
+      }
+    },
+    "y": {
+      "field": "y",
+      "type": "nominal",
+      "title": null,
+      "sort": [
+        "Life expectancy",
+        "GDP per person (log)",
+        "Median age",
+        "Happiness score",
+        "Social support",
+        "Net migration",
+        "Population (log)",
+        "Perceived corruption",
+        "Fertility rate",
+        "Child mortality",
+        "Infant mortality"
+      ],
+      "axis": {
+        "labelFontSize": 11,
+        "domain": false,
+        "ticks": false,
+        "labelLimit": 160
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rect",
+        "stroke": "white",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "color": {
+          "field": "r",
+          "type": "quantitative",
+          "title": "Correlation",
+          "scale": {
+            "scheme": "blueorange",
+            "domain": [
+              -1,
+              1
+            ],
+            "reverse": true
+          },
+          "legend": {
+            "format": ".1f",
+            "gradientLength": 200
+          }
+        },
+        "tooltip": [
+          {
+            "field": "x",
+            "type": "nominal",
+            "title": "Indicator 1"
+          },
+          {
+            "field": "y",
+            "type": "nominal",
+            "title": "Indicator 2"
+          },
+          {
+            "field": "r",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Correlation"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 10
+      },
+      "encoding": {
+        "text": {
+          "field": "r",
+          "type": "quantitative",
+          "format": ".2f"
+        },
+        "color": {
+          "condition": {
+            "test": "abs(datum.r) > 0.75",
+            "value": "white"
+          },
+          "value": "#222222"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

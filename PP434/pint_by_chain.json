@@ -1,0 +1,131 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "A Wetherspoon pint costs £1.75 less than one at an independent pub",
+    "subtitle": [
+      "Price of a pint in 2025–26. The line is the middle 80% of prices while the bar is the middle half. The dot is the median.",
+      "Chains with ess than 150 prices are left out. Source: LSE Growth Lab, AutoCPI (menu photos)"
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 10,
+    "subtitleColor": "#555555",
+    "offset": 12
+  },
+  "width": 500,
+  "height": 280,
+  "data": {
+    "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/pint_prices_by_chain.csv"
+  },
+  "transform": [
+    {
+      "calculate": "datum.group",
+      "as": "label"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "label",
+      "type": "nominal",
+      "title": null,
+      "sort": { "field": "median",
+      "op": "min",
+      "order": "ascending" },
+      "axis": { "labelFontSize": 12,
+      "domain": false,
+      "ticks": false,
+      "labelPadding": 8 }
+    },
+    "color": {
+      "condition": { "test": "datum.group == 'Independent pubs'", "value": "#555555" },
+      "value": "#1F4E9E"
+    }
+  },
+  "layer": [
+    {
+      "mark": { "type": "rule",
+      "strokeWidth": 1.5,
+      "opacity": 0.6 },
+      "encoding": {
+        "x": {
+          "field": "p10",
+          "type": "quantitative",
+          "title": "Price of a pint (£)",
+          "scale": { "domain": [2, 11] },
+          "axis": { "format": ".0f", "tickMinStep": 1 }
+        },
+        "x2": { "field": "p90" }
+      }
+    },
+    {
+      "mark": { "type": "bar",
+      "height": 15,
+      "opacity": 0.30,
+      "cornerRadius": 2 },
+      "encoding": {
+        "x": { "field": "p25", "type": "quantitative" },
+        "x2": { "field": "p75" }
+      }
+    },
+    {
+      "mark": { "type": "point", "filled": true, "size": 110, "stroke": "white", "strokeWidth": 1.5, "opacity": 1 },
+      "encoding": {
+        "x": { "field": "median",
+        "type": "quantitative" },
+        "tooltip": [
+          { "field": "group",
+          "type": "nominal",
+          "title": "Pubs" },
+          { "field": "p10",
+          "type": "quantitative",
+          "format": ".2f",
+          "title": "10th percentile (£)" },
+          { "field": "p25",
+          "type": "quantitative",
+          "format": ".2f",
+          "title": "25th percentile (£)" },
+          { "field": "median",
+          "type": "quantitative",
+          "format": ".2f",
+          "title": "Median (£)" },
+          { "field": "p75",
+          "type": "quantitative",
+          "format": ".2f",
+          "title": "75th percentile (£)" },
+          { "field": "p90",
+          "type": "quantitative",
+          "format": ".2f",
+          "title": "90th percentile (£)" },
+          { "field": "prices",
+          "type": "quantitative",
+          "format": ",",
+          "title": "Prices" }
+        ]
+      }
+    },
+    {
+      "mark": { "type": "text",
+      "align": "left",
+      "dy": -15,
+      "fontSize": 10,
+      "fontWeight": "bold" },
+      "transform": [
+        { "calculate": "'£' + format(datum.median, '.2f')", "as": "median_label" }
+      ],
+      "encoding": {
+        "x": { "field": "median", "type": "quantitative" },
+        "text": { "field": "median_label" }
+      }
+    }
+  ],
+  "config": {
+    "view": { "stroke": null },
+    "axis": { "labelFontSize": 11,
+    "titleFontSize": 12,
+    "titleColor": "#444444",
+    "labelColor": "#444444",
+    "gridColor": "#eeeeee",
+    "domainColor": "#999999",
+    "tickColor": "#999999" }
+  }
+}

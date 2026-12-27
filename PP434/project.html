@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sardinia: clean power but national prices | Marco Uzzau</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="name" href="index.html">Marco Uzzau</a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="project.html" aria-current="page">Project</a>
+        <a href="cv.pdf">CV</a>
+        <a href="https://www.github.com/MarcoUzzauLSE">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="intro">
+    <h1>Sardinia: lots of power but national prices</h1>
+    <p class="byline">Who gains from the island's high energy production?</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#aims">Aims</a>
+      <a href="#production">Production</a>
+      <a href="#balance">Balance</a>
+      <a href="#prices">Prices</a>
+      <a href="#data">Data</a>
+      <a href="#tools">Tools</a>
+      <a href="#conclusions">Conclusions</a>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- AIMS -->
+    <section id="aims">
+      <div class="chart-description">
+        <h2>Aims</h2>
+        <p>
+          Sardinia has a lot of wind and solar power, and it makes more electricity than it uses.
+          Yet Italy sells electricity in zones: producers get the price of their own zone, while
+          consumers pay a national price. This project asks who gains from the island's clean power.
+          It uses open data from Terna and the electricity market to compare what Sardinia produces,
+          what it uses, how much it can send to the mainland, and how its wholesale price compares
+          with the rest of Italy.
+        </p>
+      </div>
+    </section>
+
+    <!-- CHARTS -->
+    <section id="charts">
+
+      <!-- ==================== 1. PRODUCTION ==================== -->
+      <div class="chart-description part" id="production">
+        <h3>1. How Sardinia makes its electricity</h3>
+        <p class="act-intro">From thermal plants towards wind and solar, and where on the island it happens.</p>
+      </div>
+
+      <div class="chart-stack">
+        <figure id="Location1"></figure>
+      </div>
+      <p class="chart-comment">
+        Thermal plants produced 97% of Sardinia's electricity in 2000 and 66% in 2025.
+        Wind and solar rose from 0.1% to 31% of production, while total output peaked in 2006 and has fallen since.
+      </p>
+      <p class="source">Source: Terna, Download Center (production statistics), gross production, storage excluded.
+        <a href="https://github.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/blob/main/project_data/sardinia_production_all_sources_combined.csv">Data</a> ·
+        <a href="https://colab.research.google.com/drive/1byawuPkzJV4mlq4ksADXcf3QXkThJB9n?usp=sharing">Notebook</a>
+      </p>
+
+      <p>
+      </p>
+
+      <div class="chart-stack">
+        <figure id="Location2"></figure>
+      </div>
+      <p class="chart-comment">
+        In 2025 the Cagliari area produced 60% of the island's electricity, mostly from thermal plants.
+        Wind is concentrated in the north: the Sassari area produced 56% of the island's wind.
+        Move the slider to compare years.
+      </p>
+      <p class="source">Source: Terna, Download Center (production statistics), gross production, storage excluded.
+        Provinces are grouped into four areas (<a href="https://github.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/blob/main/project_data/province_lookup.csv">lookup</a>).
+        <a href="https://github.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/blob/main/project_data/sardinia_production_all_sources_combined.csv">Data</a> ·
+        <a href="https://colab.research.google.com/drive/1byawuPkzJV4mlq4ksADXcf3QXkThJB9n?usp=sharing">Notebook</a>
+      </p>
+
+      <!-- ==================== 2. BALANCE ==================== -->
+      <div class="chart-description part" id="balance">
+        <h3>2. Does the island make what it uses?</h3>
+        <p class="act-intro">First across Italy's regions, then inside Sardinia.</p>
+      </div>
+
+      <div class="chart-stack">
+        <figure id="Location3"></figure>
+      </div>
+      <p class="chart-comment">
+        Blue areas make more electricity than they use, orange areas less. The menu compares all sources with wind, solar and hydro
+        only, and the slider changes the year.
+      </p>
+      <p class="source">Source: Terna, Download Center (production and consumption statistics), net production against consumption,
+        storage excluded. Area boundaries: openpolis, from Istat.
+        <a href="https://github.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/blob/main/project_data/sardinia_balance_by_area.csv">Data</a> ·
+        <a href="https://colab.research.google.com/drive/1byawuPkzJV4mlq4ksADXcf3QXkThJB9n?usp=sharing">Notebook</a>
+      </p>
+
+      <p>
+      </p>
+
+      <div class="chart-stack">
+        <figure id="Location4"></figure>
+      </div>
+      <p class="chart-comment">
+        Sardinia in the past decades has been a net exporter of electricity. In 2011 it already made 10% more than it used,
+        and its surplus kept growing. In 2023 it made 43% more than it used, the sixth largest surplus among Italy's regions.
+      </p>
+      <p class="source">Source: Terna, regional statistics.
+        <a href="https://github.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/blob/main/project_data/regional_balance.csv">Data</a> ·
+        <a href="https://colab.research.google.com/drive/1U44nNGVYqoJOO3rLhZOkzBzSu-yYHZRc?usp=sharing">Notebook</a>
+      </p>
+
+      <!-- ==================== 3. PRICES (not live yet) ==================== -->
+
+      <div class="chart-description part" id="prices">
+        <h3>3. Sardinian prices against the national price</h3>
+        <p class="act-intro">Wholesale prices in Sardinia and the other Italian zones from 2005 to 2025.</p>
+      </div>
+
+      <div class="chart-stack">
+        <figure id="Location5"></figure>
+      </div>
+      <p class="chart-comment">
+        Until 2012 the two islands, Sicily and Sardinia, had Italy's highest prices.
+        In 2022 things changed and Sardinia became the cheapest zone, with prices 17 euros per MWh below the national one.
+        The menu shows each zone's gap from the national average.
+      </p>
+      <p class="source">Source: Source: GME, day-ahead market (MGP), yearly average zonal prices.
+        From 2025 the national price is the PUN Index GME.
+        Calabria is left out because it became a separate zone only from 2021.
+        <a href="https://github.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/blob/main/project_data/it_electricity_prices_by_zone.csv">Data</a>.
+      </p>
+
+      
+      <!-- ==================== 4. CORRELATION (optional, last) ====================
+      A final chart linking the balance and the price, if the data allow it.
+      ================================================================== -->
+
+    </section>
+
+    <!-- DATA -->
+    <section id="data">
+      <div class="chart-description">
+        <h2>Data</h2>
+        <p>[About 150 words. List each source with a link, say how you got it (download or API), and what is automated.]</p>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section id="tools">
+      <div class="chart-description">
+        <h2>Tools</h2>
+        <p>[About 150 words. Cleaning and analysis steps, the notebooks (with links), problems you hit and how you solved them.]</p>
+      </div>
+    </section>
+
+    <!-- CONCLUSIONS -->
+    <section id="conclusions">
+      <div class="chart-description">
+        <h2>Conclusions</h2>
+        <p>[About 120 words. What the charts show, what it means for market design, and what to look at next.]</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Marco Uzzau | PP434 Project
+  </footer>
+
+  <script>
+    // Fit every chart to its box, and show a short message if a chart cannot load
+    const baseEmbed = vegaEmbed;
+    window.vegaEmbed = async function (target, source, options) {
+      try {
+        const spec = typeof source === "string" ? await (await fetch(source)).json() : source;
+        const composite = ["hconcat", "vconcat", "concat", "facet", "repeat"].some(key => key in spec);
+        if (!composite) {
+          spec.width = "container";
+          spec.autosize = { type: "fit", contains: "padding" };
+          if (spec.padding === undefined) spec.padding = 12;
+        }
+        return await baseEmbed(target, spec, options);
+      } catch (err) {
+        console.error("Chart failed:", source, err);
+        const el = document.querySelector(target);
+        if (el) el.innerHTML = '<p class="chart-error">This chart could not be loaded. Please refresh the page.</p>';
+      }
+    };
+
+    const opts = { actions: false };
+
+    vegaEmbed('#Location1', "project_charts/sardinia_electricity_production.json", opts);
+    vegaEmbed('#Location2', "project_charts/sardinia_electricity_by_area.json", opts);
+    vegaEmbed('#Location3', "project_charts/sardinia_balance_by_area.json", opts);
+    vegaEmbed('#Location4', "project_charts/regional_electricity.json", opts);
+    vegaEmbed('#Location5', "project_charts/it_electricity_prices_by_zone.json", opts);
+
+  </script>
+
+</body>
+
+</html>

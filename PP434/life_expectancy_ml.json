@@ -1,0 +1,168 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Income as the main driver for life expectancy",
+    "subtitle": [
+      "Share of countries classified correctly by each model (over 50 cross-validation tests).",
+      "Source: World Bank, UN, and my own ML model"
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 10,
+    "subtitleColor": "#555555",
+    "offset": 12
+  },
+  "width": 400,
+  "height": 200,
+  "data": {
+    "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/ml_accuracy_results.csv"
+  },
+  "transform": [
+    {
+      "calculate": "datum.accuracy - datum.spread",
+      "as": "low"
+    },
+    {
+      "calculate": "datum.accuracy + datum.spread",
+      "as": "high"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "model",
+      "type": "nominal",
+      "title": null,
+      "sort": [
+        "Simplest guess",
+        "Income only",
+        "Income + social support + corruption",
+        "Social support + corruption (no income)"
+      ],
+      "axis": {
+        "labelFontSize": 12,
+        "domain": false,
+        "ticks": false,
+        "labelLimit": 260
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "height": {
+          "band": 0.65
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "accuracy",
+          "type": "quantitative",
+          "title": "Share classified correctly",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ]
+          },
+          "axis": {
+            "format": ".0%",
+            "values": [
+              0,
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1.0
+            ]
+          }
+        },
+        "color": {
+          "field": "model",
+          "type": "nominal",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "Simplest guess",
+              "Income only",
+              "Income + social support + corruption",
+              "Social support + corruption (no income)"
+            ],
+            "range": [
+              "#bbbbbb",
+              "#1F4E9E",
+              "#6C9BD1",
+              "#E0A100"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "model",
+            "type": "nominal",
+            "title": "Model"
+          },
+          {
+            "field": "accuracy",
+            "type": "quantitative",
+            "format": ".1%",
+            "title": "Accuracy"
+          },
+          {
+            "field": "spread",
+            "type": "quantitative",
+            "format": ".1%",
+            "title": "Standard deviation"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "black",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "field": "low",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "high"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontWeight": "bold",
+        "fontSize": 12
+      },
+      "encoding": {
+        "x": {
+          "field": "high",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "accuracy",
+          "type": "quantitative",
+          "format": ".1%"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "titleColor": "#444444",
+      "gridColor": "#eeeeee"
+    }
+  }
+}

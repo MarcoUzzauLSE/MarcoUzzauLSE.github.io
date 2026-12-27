@@ -1,0 +1,234 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Two widgets drive the chart. 'region_pick' (a dropdown) filters the countries; 'howMany' (a slider) sets how many to show at each end. Two window transforms rank the countries from the top and from the bottom; those within the first howMany of either end are kept and coloured by which end they are at.",
+  "title": {
+    "text": {
+      "expr": "'Life expectancy: the ' + howMany + ' longest and shortest-lived countries' + (region_pick == 'All continents' ? '' : ' in ' + region_pick)"
+    },
+    "subtitle": [
+      "Life expectancy at birth followed by GDP per person (PPP $). Choose a continent and how many countries to show.",
+      "Source: World Bank, UN"
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 10,
+    "subtitleColor": "#555555",
+    "offset": 12
+  },
+  "width": 480,
+  "height": 380,
+  "data": {
+    "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/gdp_life_expectancy.csv",
+    "format": {
+      "parse": {
+        "GDP per capita (PPP)": "number",
+        "Life Expectancy": "number",
+        "Population": "number"
+      }
+    }
+  },
+  "params": [
+    {
+      "name": "region_pick",
+      "value": "All continents",
+      "bind": {
+        "input": "select",
+        "options": [
+          "All continents",
+          "Africa",
+          "America",
+          "Asia",
+          "Europe",
+          "Oceania"
+        ],
+        "name": "Continent: "
+      }
+    },
+    {
+      "name": "howMany",
+      "value": 5,
+      "bind": {
+        "input": "range",
+        "min": 3,
+        "max": 10,
+        "step": 1,
+        "name": "Countries at each end: "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "region_pick == 'All continents' || datum.Continent == region_pick"
+    },
+    {
+      "calculate": "replace(datum.Country, '*', '')",
+      "as": "name"
+    },
+    {
+      "window": [
+        {
+          "op": "row_number",
+          "as": "from_top"
+        }
+      ],
+      "sort": [
+        {
+          "field": "Life Expectancy",
+          "order": "descending"
+        }
+      ]
+    },
+    {
+      "window": [
+        {
+          "op": "row_number",
+          "as": "from_bottom"
+        }
+      ],
+      "sort": [
+        {
+          "field": "Life Expectancy",
+          "order": "ascending"
+        }
+      ]
+    },
+    {
+      "calculate": "datum.from_top <= howMany ? 'Longest-lived' : datum.from_bottom <= howMany ? 'Shortest-lived' : null",
+      "as": "end"
+    },
+    {
+      "filter": "datum.end != null"
+    },
+    {
+      "calculate": "format(datum['Life Expectancy'], '.1f') + ' yrs' + (isValid(datum['GDP per capita (PPP)']) ? '  ·  $' + format(datum['GDP per capita (PPP)'], ',.0f') : '')",
+      "as": "label"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 2
+      },
+      "encoding": {
+        "y": {
+          "field": "name",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "Life Expectancy",
+            "op": "max",
+            "order": "descending"
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "domain": false,
+            "ticks": false,
+            "labelPadding": 6
+          }
+        },
+        "x": {
+          "field": "Life Expectancy",
+          "type": "quantitative",
+          "title": "Life expectancy (years)",
+          "scale": {
+            "domain": [
+              0,
+              120
+            ]
+          },
+          "axis": {
+            "values": [
+              0,
+              20,
+              40,
+              60,
+              80
+            ]
+          }
+        },
+        "color": {
+          "field": "end",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Longest-lived",
+              "Shortest-lived"
+            ],
+            "range": [
+              "#1F4E9E",
+              "#E0A100"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "labelFontSize": 12
+          }
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "type": "nominal",
+            "title": "Country"
+          },
+          {
+            "field": "Continent",
+            "type": "nominal",
+            "title": "Continent"
+          },
+          {
+            "field": "Life Expectancy",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "Life expectancy (years)"
+          },
+          {
+            "field": "GDP per capita (PPP)",
+            "type": "quantitative",
+            "format": "$,.0f",
+            "title": "GDP per person"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "fontSize": 11
+      },
+      "encoding": {
+        "y": {
+          "field": "name",
+          "type": "nominal",
+          "sort": {
+            "field": "Life Expectancy",
+            "op": "max",
+            "order": "descending"
+          }
+        },
+        "x": {
+          "field": "Life Expectancy",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "titleColor": "#444444",
+      "gridColor": "#eeeeee"
+    }
+  }
+}

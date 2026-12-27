@@ -1,0 +1,511 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Money buys years: richer countries live longer",
+    "subtitle": [
+      "GDP per person and life expectancy on 141 countries. The dot size is the population.",
+      "Filter by continent clicking in the legend or find a country with the dropdown. Source: World Bank, UN"
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 10,
+    "subtitleColor": "#555555",
+    "offset": 12
+  },
+  "width": 550,
+  "height": 350,
+  "data": {
+    "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/gdp_life_expectancy.csv",
+    "format": {
+      "parse": {
+        "GDP per capita (PPP)": "number",
+        "Life Expectancy": "number",
+        "Population": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "isValid(datum['GDP per capita (PPP)'])"
+    },
+    {
+      "calculate": "replace(datum.Country, '*', '')",
+      "as": "name"
+    }
+  ],
+  "params": [
+    {
+      "name": "focus",
+      "value": "",
+      "bind": {
+        "input": "select",
+        "options": [
+          "",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "Argentina",
+          "Armenia",
+          "Australia",
+          "Austria",
+          "Azerbaijan",
+          "Bahrain",
+          "Bangladesh",
+          "Belarus",
+          "Belgium",
+          "Benin",
+          "Bolivia",
+          "Bosnia and Herzegovina",
+          "Botswana",
+          "Brazil",
+          "Bulgaria",
+          "Burkina Faso",
+          "Cambodia",
+          "Cameroon",
+          "Canada",
+          "Chad",
+          "Chile",
+          "China",
+          "Colombia",
+          "Comoros",
+          "Congo",
+          "Costa Rica",
+          "Croatia",
+          "Cyprus",
+          "Czechia",
+          "Denmark",
+          "Dominican Republic",
+          "Ecuador",
+          "Egypt",
+          "El Salvador",
+          "Estonia",
+          "Eswatini, Kingdom of",
+          "Ethiopia",
+          "Finland",
+          "France",
+          "Gabon",
+          "Gambia",
+          "Georgia",
+          "Germany",
+          "Ghana",
+          "Greece",
+          "Guatemala",
+          "Guinea",
+          "Honduras",
+          "Hong Kong S.A.R. of China",
+          "Hungary",
+          "Iceland",
+          "India",
+          "Indonesia",
+          "Iran",
+          "Iraq",
+          "Ireland",
+          "Israel",
+          "Italy",
+          "Ivory Coast",
+          "Jamaica",
+          "Japan",
+          "Jordan",
+          "Kazakhstan",
+          "Kenya",
+          "Kosovo",
+          "Kyrgyzstan",
+          "Laos",
+          "Latvia",
+          "Lebanon",
+          "Lesotho",
+          "Liberia",
+          "Libya",
+          "Lithuania",
+          "Luxembourg",
+          "Madagascar",
+          "Malawi",
+          "Malaysia",
+          "Mali",
+          "Malta",
+          "Mauritania",
+          "Mauritius",
+          "Mexico",
+          "Moldova",
+          "Mongolia",
+          "Montenegro",
+          "Morocco",
+          "Mozambique",
+          "Myanmar",
+          "Namibia",
+          "Nepal",
+          "Netherlands",
+          "New Zealand",
+          "Nicaragua",
+          "Niger",
+          "Nigeria",
+          "North Cyprus",
+          "North Macedonia",
+          "Norway",
+          "Pakistan",
+          "Palestinian Territories",
+          "Panama",
+          "Paraguay",
+          "Peru",
+          "Philippines",
+          "Poland",
+          "Portugal",
+          "Romania",
+          "Russia",
+          "Rwanda",
+          "Saudi Arabia",
+          "Senegal",
+          "Serbia",
+          "Sierra Leone",
+          "Singapore",
+          "Slovakia",
+          "Slovenia",
+          "South Africa",
+          "South Korea",
+          "Spain",
+          "Sri Lanka",
+          "Sweden",
+          "Switzerland",
+          "Tajikistan",
+          "Tanzania",
+          "Thailand",
+          "Togo",
+          "Tunisia",
+          "Turkey",
+          "Uganda",
+          "Ukraine",
+          "United Arab Emirates",
+          "United Kingdom",
+          "United States",
+          "Uruguay",
+          "Uzbekistan",
+          "Vietnam",
+          "Zambia",
+          "Zimbabwe"
+        ],
+        "labels": [
+          "(choose a country)",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "Argentina",
+          "Armenia",
+          "Australia",
+          "Austria",
+          "Azerbaijan",
+          "Bahrain",
+          "Bangladesh",
+          "Belarus",
+          "Belgium",
+          "Benin",
+          "Bolivia",
+          "Bosnia and Herzegovina",
+          "Botswana",
+          "Brazil",
+          "Bulgaria",
+          "Burkina Faso",
+          "Cambodia",
+          "Cameroon",
+          "Canada",
+          "Chad",
+          "Chile",
+          "China",
+          "Colombia",
+          "Comoros",
+          "Congo",
+          "Costa Rica",
+          "Croatia",
+          "Cyprus",
+          "Czechia",
+          "Denmark",
+          "Dominican Republic",
+          "Ecuador",
+          "Egypt",
+          "El Salvador",
+          "Estonia",
+          "Eswatini, Kingdom of",
+          "Ethiopia",
+          "Finland",
+          "France",
+          "Gabon",
+          "Gambia",
+          "Georgia",
+          "Germany",
+          "Ghana",
+          "Greece",
+          "Guatemala",
+          "Guinea",
+          "Honduras",
+          "Hong Kong S.A.R. of China",
+          "Hungary",
+          "Iceland",
+          "India",
+          "Indonesia",
+          "Iran",
+          "Iraq",
+          "Ireland",
+          "Israel",
+          "Italy",
+          "Ivory Coast",
+          "Jamaica",
+          "Japan",
+          "Jordan",
+          "Kazakhstan",
+          "Kenya",
+          "Kosovo",
+          "Kyrgyzstan",
+          "Laos",
+          "Latvia",
+          "Lebanon",
+          "Lesotho",
+          "Liberia",
+          "Libya",
+          "Lithuania",
+          "Luxembourg",
+          "Madagascar",
+          "Malawi",
+          "Malaysia",
+          "Mali",
+          "Malta",
+          "Mauritania",
+          "Mauritius",
+          "Mexico",
+          "Moldova",
+          "Mongolia",
+          "Montenegro",
+          "Morocco",
+          "Mozambique",
+          "Myanmar",
+          "Namibia",
+          "Nepal",
+          "Netherlands",
+          "New Zealand",
+          "Nicaragua",
+          "Niger",
+          "Nigeria",
+          "North Cyprus",
+          "North Macedonia",
+          "Norway",
+          "Pakistan",
+          "Palestinian Territories",
+          "Panama",
+          "Paraguay",
+          "Peru",
+          "Philippines",
+          "Poland",
+          "Portugal",
+          "Romania",
+          "Russia",
+          "Rwanda",
+          "Saudi Arabia",
+          "Senegal",
+          "Serbia",
+          "Sierra Leone",
+          "Singapore",
+          "Slovakia",
+          "Slovenia",
+          "South Africa",
+          "South Korea",
+          "Spain",
+          "Sri Lanka",
+          "Sweden",
+          "Switzerland",
+          "Tajikistan",
+          "Tanzania",
+          "Thailand",
+          "Togo",
+          "Tunisia",
+          "Turkey",
+          "Uganda",
+          "Ukraine",
+          "United Arab Emirates",
+          "United Kingdom",
+          "United States",
+          "Uruguay",
+          "Uzbekistan",
+          "Vietnam",
+          "Zambia",
+          "Zimbabwe"
+        ],
+        "name": "Find a country: "
+      }
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "GDP per capita (PPP)",
+      "type": "quantitative",
+      "title": "GDP per person (PPP $, log scale)",
+      "scale": {
+        "type": "log",
+        "domain": [
+          1000,
+          140000
+        ]
+      },
+      "axis": {
+        "values": [
+          1000,
+          2000,
+          5000,
+          10000,
+          20000,
+          50000,
+          100000
+        ],
+        "format": "$,"
+      }
+    },
+    "y": {
+      "field": "Life Expectancy",
+      "type": "quantitative",
+      "title": "Life expectancy (years)",
+      "scale": {
+        "domain": [
+          50,
+          88
+        ]
+      }
+    }
+  },
+  "layer": [
+    {
+      "params": [
+        {
+          "name": "pick",
+          "select": {
+            "type": "point",
+            "fields": [
+              "Continent"
+            ]
+          },
+          "bind": "legend"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "stroke": "white",
+        "strokeWidth": 0.5
+      },
+      "encoding": {
+        "color": {
+          "field": "Continent",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Africa",
+              "America",
+              "Asia",
+              "Europe",
+              "Oceania"
+            ],
+            "scheme": "tableau10"
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelFontSize": 12,
+            "symbolSize": 120
+          }
+        },
+        "size": {
+          "field": "Population",
+          "type": "quantitative",
+          "legend": null,
+          "scale": {
+            "type": "sqrt",
+            "range": [
+              25,
+              1100
+            ]
+          }
+        },
+        "opacity": {
+          "condition": {
+            "param": "pick",
+            "value": 0.85
+          },
+          "value": 0.12
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "type": "nominal",
+            "title": "Country"
+          },
+          {
+            "field": "Continent",
+            "type": "nominal",
+            "title": "Continent"
+          },
+          {
+            "field": "GDP per capita (PPP)",
+            "type": "quantitative",
+            "format": "$,.0f",
+            "title": "GDP per person"
+          },
+          {
+            "field": "Life Expectancy",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "Life expectancy (years)"
+          },
+          {
+            "field": "Population",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "Population"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.name == focus"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "size": 600,
+        "filled": false,
+        "stroke": "black",
+        "strokeWidth": 2.5
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.name == focus"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 16,
+        "dy": -14,
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "color": "black"
+      },
+      "encoding": {
+        "text": {
+          "field": "name",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "titleColor": "#444444",
+      "gridColor": "#eeeeee"
+    }
+  }
+}
