@@ -1,0 +1,171 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": ["Sardinia's surplus and its price gap against Italy"],
+    "subtitle": [
+      "Each point is a year and labelled years are the key years.",
+      "Source: Terna (production and consumption); GME (prices)."
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 10,
+    "subtitleColor": "#555555",
+    "offset": 12
+  },
+  "width": 400,
+  "height": 340,
+  "data": {
+    "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/project_data/sardinia_balance_by_area.csv",
+    "format": {
+      "parse": {
+        "year": "number",
+        "production_all_gwh": "number",
+        "consumption_gwh": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "aggregate": [
+        {"op": "sum", "field": "production_all_gwh", "as": "prod"},
+        {"op": "sum", "field": "consumption_gwh", "as": "cons"}
+      ],
+      "groupby": ["year"]
+    },
+    {
+      "calculate": "round((datum.prod / datum.cons - 1) * 1000) / 10",
+      "as": "surplus"
+    },
+    {"filter": "datum.year >= 2005"},
+    {
+      "lookup": "year",
+      "from": {
+        "data": {
+          "url": "https://raw.githubusercontent.com/MarcoUzzauLSE/MarcoUzzauLSE.github.io/refs/heads/main/project_data/it_electricity_prices_by_zone.csv",
+          "format": {
+            "parse": {
+              "Year": "number",
+              "Italia": "number",
+              "Sardegna": "number"
+            }
+          }
+        },
+        "key": "Year",
+        "fields": ["Sardegna", "Italia"]
+      }
+    },
+    {
+      "calculate": "round((datum.Sardegna - datum.Italia) * 100) / 100",
+      "as": "gap"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {"type": "rule", "color": "#BBBBBB", "strokeWidth": 1},
+      "encoding": {"y": {"datum": 0, "type": "quantitative"}}
+    },
+    {
+      "transform": [{"regression": "gap", "on": "surplus"}],
+      "mark": {
+        "type": "line",
+        "color": "#333333",
+        "strokeDash": [6, 4],
+        "strokeWidth": 1.8
+      },
+      "encoding": {
+        "x": {"field": "surplus", "type": "quantitative"},
+        "y": {"field": "gap", "type": "quantitative"}
+      }
+    },
+    {
+      "transform": [
+        {"regression": "gap", "on": "surplus", "params": true},
+        {
+          "calculate": "(datum.coef[1] < 0 ? -1 : 1) * sqrt(datum.rSquared)",
+          "as": "r"
+        },
+        {
+          "calculate": "'All years: r = ' + format(datum.r, '.2f')",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#333333"
+      },
+      "encoding": {
+        "x": {"datum": 22, "type": "quantitative"},
+        "y": {"datum": -11, "type": "quantitative"},
+        "text": {"field": "label"}
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 90,
+        "opacity": 0.9,
+        "color": "#C0392B"
+      },
+      "encoding": {
+        "x": {
+          "field": "surplus",
+          "type": "quantitative",
+          "title": "Surplus (%)",
+          "scale": {"zero": false},
+          "axis": {"format": ".0f"}
+        },
+        "y": {
+          "field": "gap",
+          "type": "quantitative",
+          "title": "Price gap against Italy (EUR/MWh)",
+          "axis": {"format": "d"}
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "quantitative",
+            "format": "d",
+            "title": "Year"
+          },
+          {
+            "field": "surplus",
+            "type": "quantitative",
+            "format": "+.1f",
+            "title": "Surplus (%)"
+          },
+          {
+            "field": "gap",
+            "type": "quantitative",
+            "format": "+.1f",
+            "title": "Price gap (EUR/MWh)"
+          },
+          {
+            "field": "cons",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "Consumption (GWh)"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {"filter": "indexof([2009, 2012, 2013, 2022, 2025], datum.year) >= 0"}
+      ],
+      "mark": {"type": "text", "dy": -9, "fontSize": 10, "color": "#333333"},
+      "encoding": {
+        "x": {"field": "surplus", "type": "quantitative"},
+        "y": {"field": "gap", "type": "quantitative"},
+        "text": {"field": "year", "type": "quantitative", "format": "d"}
+      }
+    }
+  ],
+  "config": {
+    "view": {"stroke": null},
+    "axis": {"labelFontSize": 11, "titleFontSize": 11}
+  }
+}

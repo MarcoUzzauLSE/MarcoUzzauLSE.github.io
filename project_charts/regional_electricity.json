@@ -2,11 +2,11 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
     "text": {
-      "expr": "'Italy in ' + year_pick + ': which regions make more power than they use?'"
+      "expr": "'Italy in ' + year_pick + ': which regions made more power than they used?'"
     },
     "subtitle": [
-      "Electricity produced for consumption against electricity requested, by region. Use the slider to change the year.",
-      "Source: Terna, regional statistics. Years 2018, 2017, 2012 are missing from the source data."
+      "Electricity produced against electricity consumed, by region. Use the slider to change the year.",
+      "Source: Terna, regional statistics. Year 2012 is missing from the source data."
     ],
     "anchor": "start",
     "fontSize": 16,
